@@ -1,3 +1,5 @@
+# Lager Bandy 27 for Mac hos GitHub, prover appen, og legger Bandy27-mac.dmg ved siden av Windows-fila.
+# Kjores pa to typer Mac samtidig. Det holder at en av dem er ledig: appen er den samme.
 name: Mac-app
 on:
   push:
@@ -9,10 +11,18 @@ permissions:
 concurrency: mac-app
 jobs:
   mac:
-    runs-on: macos-15
-    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { maskin: macos-15-intel, navn: intel }
+          - { maskin: macos-15, navn: apple }
+    name: ${{ matrix.navn }}
+    runs-on: ${{ matrix.maskin }}
+    timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
+      NAVN: ${{ matrix.navn }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -20,7 +30,10 @@ jobs:
           node-version: 24
       - name: Lag appen
         run: node mac/bygg.mjs
+      # Intel-maskinen har ikke skjermkort og kan vaere for treg til proven, sa der stopper den ikke byggingen
       - name: Prov appen
+        continue-on-error: ${{ matrix.navn == 'intel' }}
+        timeout-minutes: 6
         run: node mac/prov.mjs app
       - name: Prov i Safari
         continue-on-error: true
@@ -34,9 +47,11 @@ jobs:
       - name: Legg ut appen
         run: |
           tag=$(gh release view --json tagName --jq .tagName)
-          gh release upload "$tag" mac/ut/Bandy27-mac.dmg --clobber
+          for i in 1 2 3 4; do gh release upload "$tag" mac/ut/Bandy27-mac.dmg --clobber && exit 0; sleep 15; done; exit 1
       - name: Legg ut bilder og logg fra proven
         if: ${{ !cancelled() }}
         run: |
-          gh release view mac-prove >/dev/null 2>&1 || gh release create mac-prove --prerelease --title "Bilder fra Mac-proven" --notes "Bilder og logg fra den automatiske proven av Mac-appen. Trengs ikke for a spille."
-          gh release upload mac-prove mac/prove/* --clobber
+          mkdir -p mac/legg-ut
+          for f in mac/prove/*; do cp "$f" "mac/legg-ut/$NAVN-$(basename "$f")"; done
+          gh release view mac-prove >/dev/null 2>&1 || gh release create mac-prove --prerelease --title "Bilder fra Mac-proven" --notes "Bilder og logg fra den automatiske proven av Mac-appen. Trengs ikke for a spille." || sleep 5
+          for i in 1 2 3; do gh release upload mac-prove mac/legg-ut/* --clobber && exit 0; sleep 10; done; exit 1
