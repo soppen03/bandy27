@@ -1,0 +1,91 @@
+{
+ "nr": 202612282036,
+ "motor": 1,
+ "filer": [
+  {
+   "sti": "index.html",
+   "bytes": 554,
+   "sha256": "512ed979c0cc20c6b32f154b20bc45f1e3b5ffd553f44d7c8635f7254f2440c1"
+  },
+  {
+   "sti": "oversikt.html",
+   "bytes": 762,
+   "sha256": "3cd5313cacbc0303e42fbb0b15d12b33f730bf0bfea51669398ba607293092a1"
+  },
+  {
+   "sti": "assets/drammen-BOqqIvl3.webp",
+   "bytes": 11772,
+   "sha256": "607792ff3733647e024d3660f881754a0b9a4dd488d064158b331685a0f4d45c"
+  },
+  {
+   "sti": "assets/mjondalen-LNSvS3yn.webp",
+   "bytes": 14218,
+   "sha256": "0030462afa091a0dd0b136c3919df3c2175fe72754a6af0e88dc5ec784517af7"
+  },
+  {
+   "sti": "assets/ntnui-64hk-W-E.webp",
+   "bytes": 9726,
+   "sha256": "dc062ffe261eca69895ef1cf9d9920d4a5b67de4c26ee6c63088ceaf6b33c449"
+  },
+  {
+   "sti": "assets/oversikt-Bi5CH7Lj.js",
+   "bytes": 6936,
+   "sha256": "5fee066b1cdb61392469323c976bd15b08337ce4695b5bc77f054555f83b097f"
+  },
+  {
+   "sti": "assets/oversikt-BpRr73oN.css",
+   "bytes": 4063,
+   "sha256": "c859e6ba97063367f76ab7d4a626df10c3a3371498e89fb98a3d9665c7f3c174"
+  },
+  {
+   "sti": "assets/ready-B7FsxuGs.webp",
+   "bytes": 6650,
+   "sha256": "b8b3d3003a08f8c9595fd63f207a66c4836d2ab3ce01675538446b783041d41f"
+  },
+  {
+   "sti": "assets/redigering-7kj8Xd7S.js",
+   "bytes": 118877,
+   "sha256": "6bacccc4bf736ed01e90eaeb91db5cb44bdb6f5fb9f3379e565eca7a1c45bf25"
+  },
+  {
+   "sti": "assets/roa-BEo3Z98c.webp",
+   "bytes": 15556,
+   "sha256": "584ae017bcea7cc7dbf686c68759e2cb3043b63ddc6a3ccba2596bcde0b1a497"
+  },
+  {
+   "sti": "assets/sarpsborg-Bb9Hovt-.webp",
+   "bytes": 11450,
+   "sha256": "b3a76b50fc74e2008a47da4f1b76f49c3b3d007944bb2e911018df6388675d86"
+  },
+  {
+   "sti": "assets/solberg-CFxO6qWo.webp",
+   "bytes": 10330,
+   "sha256": "789aff5352070e7feb42098f93da1c928a41c8ff23b4e43942222adbc9f95293"
+  },
+  {
+   "sti": "assets/spill-BO2M2HTe.js",
+   "bytes": 1246115,
+   "sha256": "3af85bfe8933e86c01a239159fb371494e56aa397b6432b41fafe03155bd39e2"
+  },
+  {
+   "sti": "assets/spill-rQ2B6LMu.css",
+   "bytes": 50993,
+   "sha256": "a714c2bcc7c11cac1ae2953e5be7ed00ba71691f2e596e68b0d8ddc035bd353c"
+  },
+  {
+   "sti": "assets/stabaek-DB4s38T3.webp",
+   "bytes": 13772,
+   "sha256": "403fc8f0877580303a8f1ffd1443dbb448922f82b1189bf0cc016f53674d1df7"
+  },
+  {
+   "sti": "assets/ullern-BRjTWnfq.webp",
+   "bytes": 4196,
+   "sha256": "8d78d0af2bcc6ea06ab4dd5d76091959c995084933478e0fa65cc473ba4c8b31"
+  },
+  {
+   "sti": "assets/ulleval-Eoyu-ILp.webp",
+   "bytes": 13310,
+   "sha256": "6dbffe22ef7276c057d711d3b351787af28c1aa9ec20723f7a9807e9bf38eb6d"
+  }
+ ]
+}
