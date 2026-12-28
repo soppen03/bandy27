@@ -1,0 +1,42 @@
+name: Mac-app
+on:
+  push:
+    branches: [main]
+    paths: ['mac/**', '.github/workflows/mac.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: mac-app
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Lag appen
+        run: node mac/bygg.mjs
+      - name: Prov appen
+        run: node mac/prov.mjs app
+      - name: Prov i Safari
+        continue-on-error: true
+        timeout-minutes: 6
+        run: node mac/prov.mjs safari
+      - name: Se hva Mac-en sier ved nedlasting
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 4
+        run: bash mac/advarsel.sh
+      - name: Legg ut appen
+        run: |
+          tag=$(gh release view --json tagName --jq .tagName)
+          gh release upload "$tag" mac/ut/Bandy27-mac.dmg --clobber
+      - name: Legg ut bilder og logg fra proven
+        if: ${{ !cancelled() }}
+        run: |
+          gh release view mac-prove >/dev/null 2>&1 || gh release create mac-prove --prerelease --title "Bilder fra Mac-proven" --notes "Bilder og logg fra den automatiske proven av Mac-appen. Trengs ikke for a spille."
+          gh release upload mac-prove mac/prove/* --clobber
